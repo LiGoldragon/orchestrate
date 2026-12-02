@@ -172,8 +172,8 @@ impl Configures for OrchestrateStore {
                 },
             )));
         }
-        if self
-            .state_mut()
+        let mut candidate = self.state().clone();
+        if candidate
             .ordinary_configure_if_unset(configuration)
             .is_err()
         {
@@ -184,7 +184,7 @@ impl Configures for OrchestrateStore {
                 },
             )));
         }
-        self.persist_state()?;
+        self.commit_state(candidate)?;
         Ok(Ok(self.receipt()))
     }
 
@@ -200,14 +200,116 @@ impl Configures for OrchestrateStore {
                 },
             )));
         }
-        self.state_mut().meta_configure(configuration);
-        self.persist_state()?;
+        let mut candidate = self.state().clone();
+        candidate.meta_configure(configuration);
+        self.commit_state(candidate)?;
         Ok(Ok(self.receipt()))
     }
 
     fn reverse_meta_configuration(&mut self) -> Result<ConfigurationReceipt, StoreError> {
-        self.state_mut().meta_reverse();
-        self.persist_state()?;
+        let mut candidate = self.state().clone();
+        candidate.meta_reverse();
+        self.commit_state(candidate)?;
         Ok(self.receipt())
+    }
+}
+
+#[cfg(test)]
+mod refused_configuration {
+    use super::*;
+    use crate::{OpensStore, store::record::METADATA_KEY};
+    use signal_orchestrate::{ConfigurationPath, MetaSocketPath, OrdinarySocketPath};
+
+    trait Fixture {
+        fn configuration(&self, name: &str) -> OrchestrateNexusConfiguration;
+        fn store(&self) -> OrchestrateStore;
+    }
+
+    impl Fixture for tempfile::TempDir {
+        fn configuration(&self, name: &str) -> OrchestrateNexusConfiguration {
+            let socket = |tier| {
+                ConfigurationPath(
+                    self.path()
+                        .join(format!("{name}-{tier}.sock"))
+                        .display()
+                        .to_string(),
+                )
+            };
+            OrchestrateNexusConfiguration {
+                ordinary_socket_path: OrdinarySocketPath(socket("ordinary")),
+                meta_socket_path: MetaSocketPath(socket("meta")),
+            }
+        }
+
+        fn store(&self) -> OrchestrateStore {
+            OrchestrateStore::open(&self.path().join("test.memory"), self.configuration("base"))
+                .expect("open isolated store")
+                .0
+        }
+    }
+
+    trait RemovesMetadata {
+        fn remove_metadata(&mut self);
+    }
+
+    impl RemovesMetadata for OrchestrateStore {
+        fn remove_metadata(&mut self) {
+            self.engine
+                .retract(Retraction::new(self.metadata, RecordKey::new(METADATA_KEY)))
+                .expect("remove fixture metadata so mutation fails");
+        }
+    }
+
+    #[test]
+    fn failed_ordinary_configuration_keeps_the_previous_receipt() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = dir.store();
+        let before = store.receipt();
+        store.remove_metadata();
+        assert!(
+            store
+                .ordinary_configure(dir.configuration("ordinary"))
+                .is_err()
+        );
+        assert_eq!(store.receipt(), before);
+    }
+
+    #[test]
+    fn failed_meta_configuration_does_not_close_ordinary_authority() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = dir.store();
+        let before = store.receipt();
+        store.remove_metadata();
+        assert!(store.meta_configure(dir.configuration("meta")).is_err());
+        assert_eq!(store.receipt(), before);
+        // An admitted ordinary transition reaches the (still missing) metadata;
+        // it was not refused by the authority check.
+        assert!(
+            store
+                .ordinary_configure(dir.configuration("ordinary"))
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn failed_reversal_does_not_reopen_ordinary_authority() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = dir.store();
+        let before = store
+            .meta_configure(dir.configuration("meta"))
+            .unwrap()
+            .unwrap();
+        store.remove_metadata();
+        assert!(store.reverse_meta_configuration().is_err());
+        assert_eq!(store.receipt(), before);
+        assert!(matches!(
+            store.ordinary_configure(dir.configuration("ordinary")),
+            Ok(Err(OrdinaryOutput::ConfigurationRefused(
+                ConfigurationRejection {
+                    configuration_rejection_reason:
+                        ConfigurationRejectionReason::MetaConfigureOccurred
+                }
+            )))
+        ));
     }
 }

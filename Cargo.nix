@@ -1610,7 +1610,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "0.40.0";
+        version = "0.40.1";
         edition = "2024";
         crateBin = [
           {

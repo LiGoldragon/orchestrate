@@ -480,7 +480,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-nexus"
-version = "0.40.0"
+version = "0.40.1"
 dependencies = [
  "ethos-zero 28.0.0",
  "kameo",

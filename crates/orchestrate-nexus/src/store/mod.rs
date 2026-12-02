@@ -357,8 +357,11 @@ impl SeedsMetadata for Engine {
 pub trait KeepsMetadata {
     fn table(&self) -> TableReference<StoredMetadata>;
     fn state(&self) -> &ConfigurationState<OrchestrateNexusConfiguration>;
-    fn state_mut(&mut self) -> &mut ConfigurationState<OrchestrateNexusConfiguration>;
-    fn persist_state(&mut self) -> Result<(), StoreError>;
+    /// Publish the candidate to readers only after its metadata is committed.
+    fn commit_state(
+        &mut self,
+        candidate: ConfigurationState<OrchestrateNexusConfiguration>,
+    ) -> Result<(), StoreError>;
 }
 
 impl KeepsMetadata for OrchestrateStore {
@@ -370,17 +373,17 @@ impl KeepsMetadata for OrchestrateStore {
         &self.state
     }
 
-    fn state_mut(&mut self) -> &mut ConfigurationState<OrchestrateNexusConfiguration> {
-        &mut self.state
-    }
-
-    fn persist_state(&mut self) -> Result<(), StoreError> {
+    fn commit_state(
+        &mut self,
+        candidate: ConfigurationState<OrchestrateNexusConfiguration>,
+    ) -> Result<(), StoreError> {
         let record = StoredMetadata {
-            configuration: Configuration(self.state.clone()),
+            configuration: Configuration(candidate.clone()),
         };
         let table = self.metadata;
         self.engine
             .mutate(memory_engine::Mutation::new(table, record))?;
+        self.state = candidate;
         Ok(())
     }
 }
