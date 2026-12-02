@@ -389,8 +389,8 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-orchestrate"
-version = "6.0.0"
-source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=c571dd68c27331c13dd8c7ac4579820d625c0a68#c571dd68c27331c13dd8c7ac4579820d625c0a68"
+version = "6.1.0"
+source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=47eae22715b12b6151de9ff18787225b843bac55#47eae22715b12b6151de9ff18787225b843bac55"
 dependencies = [
  "datom-codec",
  "ethos-zero 28.0.0",
@@ -451,7 +451,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "orchestrate"
-version = "0.39.1"
+version = "0.39.2"
 dependencies = [
  "datom-codec",
  "ethos-zero 28.0.0",
@@ -465,7 +465,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-meta"
-version = "0.39.0"
+version = "0.40.0"
 dependencies = [
  "datom-codec",
  "ethos-zero 28.0.0",
@@ -480,7 +480,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-nexus"
-version = "0.39.0"
+version = "0.40.0"
 dependencies = [
  "ethos-zero 28.0.0",
  "kameo",
@@ -702,8 +702,8 @@ dependencies = [
 
 [[package]]
 name = "signal-orchestrate"
-version = "6.0.0"
-source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=29bd345925a40786a407454e88e8199b93b8d917#29bd345925a40786a407454e88e8199b93b8d917"
+version = "6.1.0"
+source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=ce6309f4e5405e58a50ede722d5fb48a8f6ced2b#ce6309f4e5405e58a50ede722d5fb48a8f6ced2b"
 dependencies = [
  "datom-codec",
  "ethos-zero 28.0.0",

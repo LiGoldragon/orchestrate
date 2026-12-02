@@ -1290,13 +1290,13 @@ rec {
       };
       "meta-signal-orchestrate" = rec {
         crateName = "meta-signal-orchestrate";
-        version = "6.0.0";
+        version = "6.1.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/meta-signal-orchestrate";
-          rev = "c571dd68c27331c13dd8c7ac4579820d625c0a68";
-          sha256 = "0mz3y68jljzv5g0rvplz66ymy08hiipib928y5kyxpsr2ivihncb";
+          rev = "47eae22715b12b6151de9ff18787225b843bac55";
+          sha256 = "0mlb2s1fq67f70y4cnpcx0ap24az4ppci9zklfiify9mfs82lni4";
         };
         libName = "meta_signal_orchestrate";
         dependencies = [
@@ -1478,7 +1478,7 @@ rec {
       };
       "orchestrate" = rec {
         crateName = "orchestrate";
-        version = "0.39.1";
+        version = "0.39.2";
         edition = "2024";
         crateBin = [
           {
@@ -1541,7 +1541,7 @@ rec {
       };
       "orchestrate-meta" = rec {
         crateName = "orchestrate-meta";
-        version = "0.39.0";
+        version = "0.40.0";
         edition = "2024";
         crateBin = [
           {
@@ -1610,7 +1610,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "0.39.0";
+        version = "0.40.0";
         edition = "2024";
         crateBin = [
           {
@@ -2392,13 +2392,13 @@ rec {
       };
       "signal-orchestrate" = rec {
         crateName = "signal-orchestrate";
-        version = "6.0.0";
+        version = "6.1.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-orchestrate";
-          rev = "29bd345925a40786a407454e88e8199b93b8d917";
-          sha256 = "000v9wm39kmasbar6hf4m0m513ln28phpndxsghrb942b3kz519w";
+          rev = "ce6309f4e5405e58a50ede722d5fb48a8f6ced2b";
+          sha256 = "0agbia6jsfbgx9rzk44vsw02vm1mdm2an63q2arr8lvygbi9cw82";
         };
         libName = "signal_orchestrate";
         dependencies = [

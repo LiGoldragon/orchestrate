@@ -1,7 +1,7 @@
 {
   description = "Orchestrate Nexus — durable Lock state.";
 
-  inputs.base.url = "github:LiGoldragon/build-base";
+  inputs.base.url = "github:LiGoldragon/build-base?rev=969dbef8ae21fad7378e2d707d211b3e581dc215";
 
   outputs =
     { self, base }:
