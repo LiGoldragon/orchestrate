@@ -1,0 +1,27 @@
+[package]
+name = "orchestrate-translator"
+version = "1.0.2"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Orchestrate's translator: its text lanes, its deployment's first seed and its CLIs"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+orchestrate-wire = { path = "../wire", version = "1.0.0", features = ["datom"] }
+orchestrate = { workspace = true, features = ["datom"] }
+meta = { workspace = true, features = ["datom"] }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "09a0526" }
+protos = { git = "https://github.com/LiGoldragon/protos", rev = "c93b598" }
+signal = { workspace = true }
+shared-translator = { workspace = true, features = ["text"] }
+nexus-exchange = { workspace = true, features = ["datom"] }
+nexus-querying = { workspace = true }
+translator-client = { workspace = true, features = ["datom"] }
+translator-serving = { workspace = true, features = ["text"] }
+nix = { version = "0.30", features = ["fs", "poll", "process", "signal", "socket", "user"] }
+
+[lints.rust]
+unsafe_code = "forbid"

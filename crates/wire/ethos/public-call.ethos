@@ -1,0 +1,7 @@
+Signal
+[ shared_translator:[ Caller ]                         ; imports
+  orchestrate:Query.Input ]
+[ Call.{ Caller Query } ]                              ; inputs: an ordinary query with the Caller it came from
+[ Answered.orchestrate:Output                          ; outputs
+  Failed.String ]
+[]                                                     ; types

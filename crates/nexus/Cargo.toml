@@ -1,0 +1,25 @@
+[package]
+name = "orchestrate-nexus"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Orchestrate's daemon: its Matrix opened, then its two sockets served"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+orchestrate-wire = { path = "../wire", version = "1.0.0" }
+orchestrate-operation = { path = "../operation", version = "1.0.1" }
+orchestrate = { workspace = true }
+meta = { workspace = true }
+signal = { workspace = true }
+nexus-exchange = { workspace = true }
+nexus-serving = { workspace = true }
+translator = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+nix = { version = "0.30", features = ["fs", "socket", "user"] }
+
+[lints.rust]
+unsafe_code = "forbid"

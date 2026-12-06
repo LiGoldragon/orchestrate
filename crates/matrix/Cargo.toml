@@ -1,0 +1,20 @@
+[package]
+name = "orchestrate-matrix"
+version = "1.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "What Orchestrate remembers: its Locks, in its Matrix"
+
+[dependencies]
+orchestrate = { workspace = true }
+meta = { workspace = true }
+nexus = { workspace = true }
+matrix-engine = { workspace = true }
+rkyv = { workspace = true }
+
+
+# The generation marks every type for text under a "datom" feature; the Matrix is never
+# spoken as text, so the feature is not offered, only known to the cfg check.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("datom"))'] }
