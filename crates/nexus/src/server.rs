@@ -54,8 +54,8 @@ impl PeerAdmitting for Admitting {
         PublicAuthority::Translator
     }
 
-    fn peer(&self, _caller: &translator::Caller) -> Option<PublicAuthority> {
-        Some(PublicAuthority::Direct)
+    fn peer(&self, _caller: &translator::Caller) -> PublicAuthority {
+        PublicAuthority::Direct
     }
 }
 

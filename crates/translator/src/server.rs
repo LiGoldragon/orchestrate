@@ -6,24 +6,24 @@
 //! no copy. Before it serves, the translator seeds the deployment's first
 //! budget through the Nexus's meta socket, and serves only once the Nexus has
 //! answered Seeded or Kept: until then no translator socket exists, so no
-//! ordinary request is admitted. Each ordinary request then reads the budget
-//! the Matrix holds, by one privileged meta Read of the Nexus, and is read
-//! within it. The ordinary chart has no Configure; the budget is set through
-//! orchestrate-meta alone (ruling a8c9).
+//! ordinary request is admitted. The translator keeps no settings
+//! (translator-serving 0.6.0), so every request, ordinary and meta, is read
+//! within the budget of the bootstrap that started it. The ordinary chart has
+//! no Configure; the budget the Nexus keeps is set through orchestrate-meta
+//! alone (ruling a8c9).
 
 use std::sync::Arc;
 use std::time::Instant;
 
-use nexus_exchange::{Named, SocketPaths};
+use nexus_exchange::SocketPaths;
 use nexus_querying::Patience;
 use orchestrate_wire::{meta_call, public_call, OrchestrateNexus, ValidAdmission};
 use shared_translator::placement::Place;
 use shared_translator::{Caller, ProcessId, UserId};
 use signal::FrameCapacity;
 use translator_serving::{
-    Budgeting, DepthLimit, EmissionAnswering, MetaTranslating, NexusCalling, NexusFailure, NodeLimit,
-    PublicTranslating, Settling, TextBudgeting, TextLimits, Translator, TranslatorBootstrap,
-    TranslatorError, ValidTextBudget,
+    Budgeting, EmissionAnswering, MetaTranslating, NexusCalling, NexusFailure, PublicTranslating,
+    Translator, TranslatorBootstrap, TranslatorError, ValidTextBudget,
 };
 
 /// The translator of one place: where its Nexus is, and the admission every
@@ -36,19 +36,6 @@ pub struct OrchestrateTranslator {
 struct Shared {
     place: Place,
     admission: ValidAdmission,
-}
-
-/// The text budget one ordinary request is read within, as the Nexus answered
-/// it for that request.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct OrchestrateReady {
-    text_budget: ValidTextBudget,
-}
-
-impl TextBudgeting for OrchestrateReady {
-    fn text_budget(&self) -> ValidTextBudget {
-        self.text_budget
-    }
 }
 
 /// The translator a bootstrap starts, not yet serving.
@@ -99,13 +86,6 @@ pub trait Deploying {
     fn seed(&self, text_budget: meta::TextBudget) -> Result<Readiness, TranslatorError>;
 }
 
-/// The text budget the Nexus holds, as one ordinary request finds it.
-pub trait LookingUp {
-    /// One meta Read of the Nexus: the budget kept, `None` while none is, or
-    /// the error that kept it from being read. Never a default.
-    fn text_budget(&self) -> Result<Option<ValidTextBudget>, TranslatorError>;
-}
-
 /// What the translator does inside itself.
 trait Inside {
     fn paths(&self) -> SocketPaths<OrchestrateNexus>;
@@ -154,7 +134,7 @@ impl Inside for OrchestrateTranslator {
         let response = answer.ok_or_else(|| {
             TranslatorError::Signal("the Nexus ended the meta call unanswered".into())
         })?;
-        self.meta_answered(response).map_err(TranslatorError::from)
+        Self::meta_answered(response).map_err(TranslatorError::from)
     }
 
     fn patient_exchange(&self, input: meta::Input) -> Result<meta::Output, TranslatorError> {
@@ -185,45 +165,8 @@ impl Deploying for OrchestrateTranslator {
     }
 }
 
-impl LookingUp for OrchestrateTranslator {
-    fn text_budget(&self) -> Result<Option<ValidTextBudget>, TranslatorError> {
-        match self.meta_exchange(meta::Input::Read)? {
-            meta::Output::Current(budget) => ValidTextBudget::try_from(&TextLimits {
-                node_limit: NodeLimit(budget.node_limit.0),
-                depth_limit: DepthLimit(budget.depth_limit.0),
-            })
-            .map(Some)
-            .map_err(|error| {
-                TranslatorError::Signal(format!("the kept text budget is not readable: {error}"))
-            }),
-            meta::Output::Unset => Ok(None),
-            other => Err(TranslatorError::Signal(format!(
-                "the Nexus answered a Read with {other:?}"
-            ))),
-        }
-    }
-}
-
 impl Translator for OrchestrateTranslator {
     type Component = OrchestrateNexus;
-    type Ready = OrchestrateReady;
-
-    /// Each ordinary request is read within the budget the Nexus holds as it
-    /// arrives. While none is held the serving refuses it as awaiting
-    /// settings, silently; a lookup that fails refuses it too, and is
-    /// reported here.
-    fn ready(&self) -> Option<OrchestrateReady> {
-        match LookingUp::text_budget(self) {
-            Ok(text_budget) => text_budget.map(|text_budget| OrchestrateReady { text_budget }),
-            Err(error) => {
-                eprintln!(
-                    "{} translator text budget lookup failed: {error}",
-                    OrchestrateNexus::title().0
-                );
-                None
-            }
-        }
-    }
 }
 
 impl PublicTranslating for OrchestrateTranslator {
@@ -252,15 +195,10 @@ impl PublicTranslating for OrchestrateTranslator {
 impl MetaTranslating for OrchestrateTranslator {
     type MetaInput = meta::Input;
     type MetaOutput = meta::Output;
-    type NexusMetaInput = meta::Input;
     type MetaCall = meta_call::Input;
     type MetaResponse = meta_call::Output;
 
-    /// Every meta query is the Nexus's, which keeps the setting.
-    fn settle(&self, input: meta::Input) -> Settling<meta::Output, meta::Input> {
-        Settling::Forwarded(input)
-    }
-
+    /// Every meta query is carried to the Nexus whole: it keeps the setting.
     fn meta_call(caller: Caller, input: meta::Input) -> meta_call::Input {
         meta_call::Input::Call(meta_call::Call_Data {
             caller,
@@ -268,22 +206,16 @@ impl MetaTranslating for OrchestrateTranslator {
         })
     }
 
-    fn meta_answered(&self, response: meta_call::Output) -> Result<meta::Output, NexusFailure> {
+    fn meta_answered(response: meta_call::Output) -> Result<meta::Output, NexusFailure> {
         match response {
             meta_call::Output::Answered(output) => Ok(output),
             meta_call::Output::Failed(message) => Err(NexusFailure(message)),
         }
     }
-
-    /// The meta contract has no subscription, so nothing is announced.
-    fn announced(&self, _answered: &meta::Output) -> Option<meta::Output> {
-        None
-    }
 }
 
 /// Orchestrate sends its translator no emission: the Nexus has no effect in
-/// the world to ask of it, and the translator accepts an emission only from
-/// its paired Nexus. The serving still asks every translator for this lane,
+/// the world to ask of it. The serving still asks every translator for this lane,
 /// so the lane is carried by the smallest type that satisfies its bounds: `()`
 /// archives, restores and is signalized without any declaration. (An empty
 /// enum would be the uninhabited type, but rkyv's derive generates a
@@ -293,5 +225,5 @@ impl EmissionAnswering for OrchestrateTranslator {
     type Emission = ();
     type Outcome = ();
 
-    fn emitted(&self, _ready: &OrchestrateReady, _emission: ()) {}
+    fn emitted(&self, _emission: ()) {}
 }

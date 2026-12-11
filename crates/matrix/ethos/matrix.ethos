@@ -1,7 +1,7 @@
 Matrix
-[ orchestrate:[ Lock LockId ]
-  nexus:[ ConfigurationState ]
-  meta:[ TextBudget ] ]
+[ :orchestrate:[ Lock LockId ]
+  :nexus:[ ConfigurationState ]
+  :meta:[ TextBudget ] ]
 [ Locks.{ ⟦Lock⟧ LockId }
   Metadata.ConfigurationState<Settings> ]
 []

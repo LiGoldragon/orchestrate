@@ -3,24 +3,24 @@
 
 use std::process::ExitCode;
 
-use datom_codec::{Composing, Datomizable};
+use datom_codec::{Composing, Compositional, Datomizable};
 use orchestrate_wire::OrchestrateNexus;
 use protos::{Compactable, Protosizable};
 use translator_client::{InvocationRefusal, RefusalReporting, TextCommand, TextLane};
 use translator_serving::{Budgeting, ValidTextBudget};
 
-#[derive(Composing, Datomizable)]
+#[derive(Compositional, Datomizable)]
 enum ObserveSelection {
     Locks,
 }
 
-#[derive(Composing, Datomizable)]
+#[derive(Compositional, Datomizable)]
 struct SocketConfiguration {
     ordinary_socket_path: String,
     meta_socket_path: String,
 }
 
-#[derive(Composing, Datomizable)]
+#[derive(Compositional, Datomizable)]
 enum RetiredForm {
     Observe(ObserveSelection),
     Configure(SocketConfiguration),

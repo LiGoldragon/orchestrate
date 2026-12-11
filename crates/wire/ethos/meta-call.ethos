@@ -1,7 +1,7 @@
 Signal
-[ shared_translator:[ Caller ]                         ; imports
-  meta:Query.Input ]
+[ :shared_translator:[ Caller ]                        ; imports
+  :meta:Query.Input ]
 [ Call.{ Caller Query } ]                              ; inputs: a meta query with the Caller it came from
-[ Answered.meta:Output                                 ; outputs
+[ Answered.:meta:Output                                ; outputs
   Failed.String ]
 []                                                     ; types

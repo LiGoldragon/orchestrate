@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-operation"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -10,5 +10,5 @@ description = "What Orchestrate does: one signal at a time, its Matrix changed b
 orchestrate = { workspace = true }
 meta = { workspace = true }
 nexus = { workspace = true }
-signal = { git = "https://github.com/LiGoldragon/signal", rev = "4f5cbb9", default-features = false }
-orchestrate-matrix = { path = "../matrix", version = "1.1.0" }
+signal = { git = "https://github.com/LiGoldragon/signal", rev = "5864ab82392be20e01708a01c92c2e3638c49461", default-features = false }
+orchestrate-matrix = { path = "../matrix", version = "1.1.1" }
