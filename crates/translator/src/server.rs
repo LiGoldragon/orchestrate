@@ -61,11 +61,8 @@ pub trait Deployment {
 
 impl Deployment for str {
     fn first_text_budget(&self) -> Result<meta::TextBudget, String> {
-        shared_translator::decode::<meta::TextBudget>(
-            self,
-            &mut ValidTextBudget::MAXIMUM.budget(),
-        )
-        .map_err(|error| format!("{error:?}"))
+        shared_translator::decode::<meta::TextBudget>(self, &mut ValidTextBudget::MAXIMUM.budget())
+            .map_err(|error| format!("{error:?}"))
     }
 }
 
@@ -182,9 +179,7 @@ impl PublicTranslating for OrchestrateTranslator {
         })
     }
 
-    fn public_answered(
-        response: public_call::Output,
-    ) -> Result<orchestrate::Output, NexusFailure> {
+    fn public_answered(response: public_call::Output) -> Result<orchestrate::Output, NexusFailure> {
         match response {
             public_call::Output::Answered(output) => Ok(output),
             public_call::Output::Failed(message) => Err(NexusFailure(message)),

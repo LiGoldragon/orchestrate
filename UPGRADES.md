@@ -1,5 +1,12 @@
 # Upgrades
 
+## orchestrate-matrix 1.1.2, orchestrate-operation 1.0.3, orchestrate-nexus 1.0.2, orchestrate-translator 1.0.4: rustfmt in the gate
+
+The gate now has an `fmt` check, which runs `cargo fmt --all --check`, as translator's
+gate does. Six places in these four crates were not rustfmt-clean, and they are
+formatted. No behavior changes, and the Matrix format is unchanged. orchestrate-wire is
+untouched and stays at 1.0.2.
+
 ## orchestrate-wire 1.0.2, orchestrate-matrix 1.1.1, orchestrate-operation 1.0.2, orchestrate-nexus 1.0.1, orchestrate-translator 1.0.3: the published train
 
 Orchestrate is moved onto the same train every other Nexus takes: signal 13.0.0 (5864ab8),

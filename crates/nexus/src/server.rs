@@ -258,8 +258,8 @@ impl Running for NexusBootstrap {
     fn run(self) -> Result<(), Box<dyn std::error::Error>> {
         let admission = ValidAdmission::try_from(&self.admission)
             .map_err(|message| format!("invalid bootstrap admission: {message}"))?;
-        let matrix: PathBuf = translator::placement::state_path(&self.place)
-            .join(OrchestrateNexus::memory_file().0);
+        let matrix: PathBuf =
+            translator::placement::state_path(&self.place).join(OrchestrateNexus::memory_file().0);
         let orchestrate = Arc::new(
             Orchestrate::open(&matrix)
                 .map_err(|error| format!("Orchestrate's Matrix did not open: {error}"))?,

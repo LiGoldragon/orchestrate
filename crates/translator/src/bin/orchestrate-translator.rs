@@ -13,7 +13,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bootstrap = TranslatorBootstrap::read_standard_input()?;
     let mut arguments = std::env::args().skip(1);
     let (Some(deployment), None) = (arguments.next(), arguments.next()) else {
-        return Err(format!("usage: {}-translator '<deployment>'", OrchestrateNexus::name().0).into());
+        return Err(format!(
+            "usage: {}-translator '<deployment>'",
+            OrchestrateNexus::name().0
+        )
+        .into());
     };
     let first_text_budget = deployment.first_text_budget()?;
     let translator = OrchestrateTranslator::try_from(&bootstrap)?;

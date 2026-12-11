@@ -101,7 +101,11 @@ impl<Record: Kept + Clone + PartialEq> Turn<Record> {
 
 impl Answering for Turn<Locks> {
     fn lock(&self, request: &LockRequest) -> Result<Lock, Output> {
-        if let Some(faulty) = request.lock_path_vector.iter().find(|path| path.is_faulty()) {
+        if let Some(faulty) = request
+            .lock_path_vector
+            .iter()
+            .find(|path| path.is_faulty())
+        {
             return Err(Output::Faulty(faulty.clone()));
         }
         let mut locks = self.record.borrow_mut();

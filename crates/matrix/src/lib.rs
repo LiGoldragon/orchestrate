@@ -112,7 +112,9 @@ impl Kept for Metadata {
     }
 
     fn first_written(self, matrix: &Matrix) -> Result<(), Error> {
-        matrix.engine.assert(Assertion::new(matrix.metadata, self))?;
+        matrix
+            .engine
+            .assert(Assertion::new(matrix.metadata, self))?;
         Ok(())
     }
 

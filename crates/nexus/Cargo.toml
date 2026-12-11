@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-nexus"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -11,7 +11,7 @@ path = "src/lib.rs"
 
 [dependencies]
 orchestrate-wire = { path = "../wire", version = "1.0.2" }
-orchestrate-operation = { path = "../operation", version = "1.0.2" }
+orchestrate-operation = { path = "../operation", version = "1.0.3" }
 orchestrate = { workspace = true }
 meta = { workspace = true }
 signal = { workspace = true }
