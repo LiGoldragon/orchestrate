@@ -1,21 +1,9 @@
-//! Both Orchestrate sockets speak `signal`'s exchange layer, which
-//! `nexus-exchange` frames and `nexus-serving` serves. Each greets with the
-//! digest of its own call contract's authored source.
+//! Authored sources of Orchestrate’s two call contracts. Ethos Zero emits
+//! each call’s `DIGEST` and `signal::Contracted` implementation beside its
+//! `Input` in the corresponding generated module.
 
-use signal::Contracted;
-
-/// The authored source of the public call contract, whose digest greets the
-/// public socket.
+/// The public call declaration.
 pub const PUBLIC_CALL_ETHOS: &str = include_str!("../ethos/public-call.ethos");
 
-/// The authored source of the meta call contract, whose digest greets the
-/// meta socket.
+/// The meta call declaration.
 pub const META_CALL_ETHOS: &str = include_str!("../ethos/meta-call.ethos");
-
-impl Contracted for crate::public_call::Input {
-    const CONTRACT_SOURCE: &'static str = PUBLIC_CALL_ETHOS;
-}
-
-impl Contracted for crate::meta_call::Input {
-    const CONTRACT_SOURCE: &'static str = META_CALL_ETHOS;
-}

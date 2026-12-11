@@ -1,5 +1,31 @@
 # Upgrades
 
+## orchestrate-nexus 1.0.4 and orchestrate-translator 1.0.6: generated greetings
+
+The pair uses Signal 16.0.0 (f8483cd), Nexus 0.17.0 with serving
+0.12.0 (7708f8f), and translator 0.13.0 at ec49803. Its translator
+serving and client come from 2d7f0e5. The codec is f95ddde with
+Protos e1d7e966.
+
+The Nexus and translator greet with the public or meta *call* contract.
+Ethos Zero 41 (ab7a180) emits each digest from the call declaration, the shared
+translator namespace that supplies the caller, and the ordinary or meta
+Signal namespace that supplies the query. The call digests are not the
+inner query digests. The public greeting moves from -8280485790279508439
+to -5596381191155409201; the meta greeting moves from -739065692955827048
+to 3751853959957916260. The four handwritten implementations are gone.
+In the ordinary contract the generator also supplies Datom key conversion
+and archived comparisons for the string wrappers; their fields do not change.
+
+The previous pair and this pair do not speak matching greetings. Switch
+the daemon, translator, launcher, and public and meta text CLIs together.
+The text CLIs talk to their translator; the translator greets the daemon.
+No separate direct Signal caller was found; Home’s `orchestrate-locks`
+snapshot invokes `orchestrate Observe`. There is no change to text
+commands, lock records or the Matrix format. The inner contracts are
+signal-orchestrate 7.1.0 and meta-signal-orchestrate 8.1.0; the other
+workspace members are wire 1.0.4, operation 1.0.5 and matrix 1.1.4.
+
 ## orchestrate-nexus 1.0.3 and orchestrate-translator 1.0.5: restart in the same place
 
 After a pair exits on TERM or KILL, its socket files can outlive the
