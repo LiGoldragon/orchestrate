@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-translator"
-version = "1.0.4"
+version = "1.0.5"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -10,7 +10,7 @@ description = "Orchestrate's translator: its text lanes, its deployment's first 
 path = "src/lib.rs"
 
 [dependencies]
-orchestrate-wire = { path = "../wire", version = "1.0.2", features = ["datom"] }
+orchestrate-wire = { path = "../wire", version = "1.0.3", features = ["datom"] }
 orchestrate = { workspace = true, features = ["datom"] }
 meta = { workspace = true, features = ["datom"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c" }

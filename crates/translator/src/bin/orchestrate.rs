@@ -5,18 +5,21 @@ use orchestrate_translator::run_invocation;
 use orchestrate_wire::reply::ReplyCompacting;
 use translator_client::{
     AnswerPrinting, ClientError, ConfigurationFile, ConfigurationLocating, InvocationRefusal,
-    Invoking, RefusalReporting, TextCommand, TextInvocation, TextLane, TextRequesting,
+    Invoking, Printed, RefusalReporting, TextCommand, TextInvocation, TextLane, TextRequesting,
 };
 
 struct CompactInvocation(TextInvocation);
 
 impl AnswerPrinting for CompactInvocation {
-    fn print_answers(&self) -> Result<(), ClientError> {
-        let mut printed = Ok(());
+    fn print_answers(&self) -> Result<Printed, ClientError> {
+        let mut printed = Ok(Printed {});
         self.0.client.request_stream(&self.0.text, |answer| {
             printed = answer
                 .compact_reply()
-                .map(|reply| println!("{reply}"))
+                .map(|reply| {
+                    println!("{reply}");
+                    Printed {}
+                })
                 .map_err(|error| ClientError::Protocol(error.to_string()));
             printed.is_ok()
         })?;
@@ -33,7 +36,7 @@ impl TextCommand for CompactInvocation {
             });
         match invocation {
             Ok(invocation) => match Self(invocation).print_answers() {
-                Ok(()) => ExitCode::SUCCESS,
+                Ok(Printed {}) => ExitCode::SUCCESS,
                 Err(error) => {
                     eprintln!("{error}");
                     ExitCode::FAILURE

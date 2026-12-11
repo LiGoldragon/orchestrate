@@ -22,6 +22,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let first_text_budget = deployment.first_text_budget()?;
     let translator = OrchestrateTranslator::try_from(&bootstrap)?;
     translator.seed(first_text_budget)?;
-    translator.serve(&bootstrap)?;
-    Ok(())
+    match TranslatorServing::serve(translator, bootstrap)? {}
 }

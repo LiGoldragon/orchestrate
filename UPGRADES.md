@@ -1,5 +1,20 @@
 # Upgrades
 
+## orchestrate-nexus 1.0.3 and orchestrate-translator 1.0.5: restart in the same place
+
+After a pair exits on TERM or KILL, its socket files can outlive the
+processes. Both the daemon and the translator now use nexus-serving 0.10.1
+(nexus `aaf1949`) to reclaim abandoned sockets at bind. No pre-start unlink
+is needed. An answering listener is left in place.
+
+The pair and CLIs take translator-serving 0.9.6 and translator-client
+0.7.2 (`86999b7`), with their shared translator root 0.11.0
+(`834a40c`). Orchestrate's Rust entry points use the new launcher, serving
+and printing trait signatures. The other members taking the new pins are
+orchestrate-wire 1.0.3, orchestrate-operation 1.0.4 and orchestrate-matrix
+1.1.3. The lock store, the two Signal contracts and the CLI arguments are
+unchanged from the previous Orchestrate revision.
+
 ## orchestrate-matrix 1.1.2, orchestrate-operation 1.0.3, orchestrate-nexus 1.0.2, orchestrate-translator 1.0.4: rustfmt in the gate
 
 The gate now has an `fmt` check, which runs `cargo fmt --all --check`, as translator's

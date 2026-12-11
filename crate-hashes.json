@@ -5,15 +5,16 @@
   "git+https://github.com/LiGoldragon/matrix-engine?rev=0a5146fd3dc91a9c1be0b929cb9a06240babcbb6#0.20.1": "1gfkjm6f1hzh8nv076l1l7rr27adgn5rp386r4922bkbdf1px0an",
   "git+https://github.com/LiGoldragon/matrix.git?rev=403422674d4dfe6e1f5a20a5b1f327dd3ea53535#matrix@0.2.0": "1gp4ywsgd5q415symigbg290imbm1lwcdlv20r5ljiyzjfb73624",
   "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=41648a2e539ad886353a247076c5e38fc703579e#8.0.1": "0srxfd0qcf14m65452lxffaw6b3cflyxadwzk5kpw615sicqy9j9",
-  "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#0.14.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
-  "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#nexus-exchange@0.8.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
-  "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#nexus-querying@0.8.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
-  "git+https://github.com/LiGoldragon/nexus?rev=b2f872e57ee40cce5c94c30b157fb161fff2140c#nexus-serving@0.9.0": "16krva3r06k9zylclcc6my343y6i6252flidyg7441pi564hzf70",
+  "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#0.15.0": "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5",
+  "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#nexus-exchange@0.9.0": "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5",
+  "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#nexus-querying@0.9.0": "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5",
+  "git+https://github.com/LiGoldragon/nexus?rev=aaf194984f5132a55a599288bc042687cd6b708d#nexus-serving@0.10.1": "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5",
   "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#0.37.0": "0cdzr3dnm2d98scy3ycqqaschagxfh50gdzjn7yb6wvm4nldg2y0",
   "git+https://github.com/LiGoldragon/signal-matrix.git?rev=70093dda1bba78aea3c0dc09e1096290beac66ce#signal-matrix@0.2.0": "1yy3xdxg9jlyadsqsklmn3qy7m1xvngzbv648x2p48kqcfn10j25",
   "git+https://github.com/LiGoldragon/signal-orchestrate?rev=e7b3ea98e1cf674ccfd3cfa08433c053cc48f978#7.0.1": "0r8svhgnj9fb973lqlmyhvjrbv799ch4hr0vk701v6wzvilj2f54",
   "git+https://github.com/LiGoldragon/signal?rev=5864ab82392be20e01708a01c92c2e3638c49461#13.0.0": "0l62da43mmlclav0r9kwhbiy3kxxz1qx2hy3wn88v409s6381h8g",
-  "git+https://github.com/LiGoldragon/translator?rev=6b01be2eb78e46729713402af86c01f79ad037b5#0.9.0": "18bdlj2n4wy8p4frvrq1g4vp68gf5fmlb68nhnvxcqxr5vx0bwij",
-  "git+https://github.com/LiGoldragon/translator?rev=ac9fc9bfb73a2e281adb31ab563632f7391068d7#translator-client@0.6.0": "0ypkszlc9mmibjjpbqxklrc8fzw07bp511nqw20hdj53grc0pyc7",
-  "git+https://github.com/LiGoldragon/translator?rev=ac9fc9bfb73a2e281adb31ab563632f7391068d7#translator-serving@0.8.0": "0ypkszlc9mmibjjpbqxklrc8fzw07bp511nqw20hdj53grc0pyc7"
+  "git+https://github.com/LiGoldragon/translator?rev=834a40c484ebb35977ccfcac282afa8b8013a536#0.11.0": "1q1may7bjvy1f8sp34z8qqgy9wj3rmbb5lhi8d13h3j29vnn0689",
+  "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#translator-client@0.7.2": "1447g1ja4wb8989fkmjrwv2yfj0fkd8ay7021q2z353qmbg081a4",
+  "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#translator-contract@0.2.0": "1447g1ja4wb8989fkmjrwv2yfj0fkd8ay7021q2z353qmbg081a4",
+  "git+https://github.com/LiGoldragon/translator?rev=86999b77d274d47d26775b1cc7ebfcffa5a3ac73#translator-serving@0.9.6": "1447g1ja4wb8989fkmjrwv2yfj0fkd8ay7021q2z353qmbg081a4"
 }
