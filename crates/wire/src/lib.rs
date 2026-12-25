@@ -5,10 +5,9 @@
 //!
 //! The query of every exchange is a Call with its Caller: `public_call::Input`
 //! on the public socket and `meta_call::Input` on the meta socket, each
-//! greeting with the digest of its own authored source. The kinds declared in
+//! greeting with its generated composed digest. The kinds declared in
 //! `ethos/` are generated into `src/generated/` by ethos-zero.
 
-pub mod exchange;
 #[cfg(feature = "datom")]
 pub mod reply;
 #[rustfmt::skip]

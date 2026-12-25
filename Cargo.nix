@@ -1024,8 +1024,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/meta-signal-orchestrate";
-          rev = "49cd18a5845684a0023665bb1a67b2310bddc463";
-          sha256 = "16rhsdlfbfc4696rpjwifjzjfm1byjlip399kasypi4kvpmpm3wj";
+          rev = "cfd6f9c5787f2b611e16181fb336b1ed29008130";
+          sha256 = "1y7lf7ynnyf350w8wgxc1p6zqdhjclkhbmpb51i1ja1111f69dky";
         };
         libName = "meta_signal_orchestrate";
         dependencies = [
@@ -1049,6 +1049,12 @@ rec {
             name = "signal";
             packageId = "signal";
             usesDefaultFeatures = false;
+          }
+        ];
+        buildDependencies = [
+          {
+            name = "ethos-zero";
+            packageId = "ethos-zero";
           }
         ];
         features = {
@@ -1456,7 +1462,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "1.0.4";
+        version = "1.1.0";
         edition = "2021";
         crateBin = [
           {
@@ -1556,7 +1562,7 @@ rec {
       };
       "orchestrate-translator" = rec {
         crateName = "orchestrate-translator";
-        version = "1.0.6";
+        version = "1.1.0";
         edition = "2021";
         crateBin = [
           {
@@ -1657,7 +1663,7 @@ rec {
       };
       "orchestrate-wire" = rec {
         crateName = "orchestrate-wire";
-        version = "1.0.4";
+        version = "1.1.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "orchestrate_wire";
@@ -1704,6 +1710,12 @@ rec {
             rename = "shared-translator";
             usesDefaultFeatures = false;
             features = [ "unix" ];
+          }
+        ];
+        buildDependencies = [
+          {
+            name = "ethos-zero";
+            packageId = "ethos-zero";
           }
         ];
         features = {
@@ -2318,8 +2330,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal-orchestrate";
-          rev = "f9a31e936b0ad1d8af08e04e57e3ac86d547ca15";
-          sha256 = "0rqymwgrjzrh856dmh6j5zy1wcr0bhl3xvnm97l6yj9gl745sdrn";
+          rev = "2df81a896c27265825ede9e4abf7376fc0c09554";
+          sha256 = "15vsvhpfyisqixx6fxy6g391dyv7iblb8ldbl3wkklnzh73q9ds3";
         };
         libName = "signal_orchestrate";
         dependencies = [
@@ -2343,6 +2355,12 @@ rec {
             name = "signal";
             packageId = "signal";
             usesDefaultFeatures = false;
+          }
+        ];
+        buildDependencies = [
+          {
+            name = "ethos-zero";
+            packageId = "ethos-zero";
           }
         ];
         features = {

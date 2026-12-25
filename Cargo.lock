@@ -318,9 +318,10 @@ dependencies = [
 [[package]]
 name = "meta-signal-orchestrate"
 version = "9.0.0"
-source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=49cd18a5845684a0023665bb1a67b2310bddc463#49cd18a5845684a0023665bb1a67b2310bddc463"
+source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=cfd6f9c5787f2b611e16181fb336b1ed29008130#cfd6f9c5787f2b611e16181fb336b1ed29008130"
 dependencies = [
  "datom-codec",
+ "ethos-zero",
  "protos",
  "rkyv",
  "signal",
@@ -441,7 +442,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-nexus"
-version = "1.0.4"
+version = "1.1.0"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus-exchange",
@@ -468,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-translator"
-version = "1.0.6"
+version = "1.1.0"
 dependencies = [
  "datom-codec",
  "meta-signal-orchestrate",
@@ -487,9 +488,10 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-wire"
-version = "1.0.4"
+version = "1.1.0"
 dependencies = [
  "datom-codec",
+ "ethos-zero",
  "meta-signal-orchestrate",
  "nexus-exchange",
  "protos",
@@ -677,9 +679,10 @@ dependencies = [
 [[package]]
 name = "signal-orchestrate"
 version = "8.0.0"
-source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=f9a31e936b0ad1d8af08e04e57e3ac86d547ca15#f9a31e936b0ad1d8af08e04e57e3ac86d547ca15"
+source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=2df81a896c27265825ede9e4abf7376fc0c09554#2df81a896c27265825ede9e4abf7376fc0c09554"
 dependencies = [
  "datom-codec",
+ "ethos-zero",
  "protos",
  "rkyv",
  "signal",

@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-nexus"
-version = "1.0.4"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -10,7 +10,7 @@ description = "Orchestrate's daemon: its Matrix opened, then its two sockets ser
 path = "src/lib.rs"
 
 [dependencies]
-orchestrate-wire = { path = "../wire", version = "1.0.4" }
+orchestrate-wire = { path = "../wire", version = "1.1.0" }
 orchestrate-operation = { path = "../operation", version = "1.0.5" }
 orchestrate = { workspace = true }
 meta = { workspace = true }

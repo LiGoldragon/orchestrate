@@ -1,15 +1,17 @@
 # Upgrades
 
-## orchestrate-nexus 1.0.4 and orchestrate-translator 1.0.6: the new Ethos
+## Orchestrate 1.1.0: the new Ethos
 
 Repin the ordinary contract 8.0.0 and meta contract 9.0.0 with Signal
 20.0.0, Datom Codec 0.43.0, Protos 0.38.0, Nexus 0.21.0 and the
-Translator 0.16.0 train. The call envelopes implement `Greeting` with their
-existing source digests. The written contract, archived layout and Matrix
-format stay; no lock or setting is migrated.
+Translator 0.16.0 train. Ethos Zero 54.0.0 generates
+all four greetings from the contract and its imports, and build checks
+prove the projection current. Both socket greetings move. The archive
+layout and Matrix format stay; no lock or setting is migrated.
 
 Update the pair, daemon and CLIs together on boot. Write each configured
-place string bare when it does not need guillemets.
+place string bare when it does not need guillemets. The command also
+refuses guillemets around a name, path or reason that can stand bare.
 
 ## orchestrate-nexus 1.0.3 and orchestrate-translator 1.0.5: restart in the same place
 
