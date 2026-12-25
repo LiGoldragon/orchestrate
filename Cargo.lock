@@ -431,7 +431,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "orchestrate-matrix"
-version = "1.1.4"
+version = "1.1.5"
 dependencies = [
  "matrix-engine",
  "meta-signal-orchestrate",
@@ -442,7 +442,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-nexus"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus-exchange",
@@ -458,7 +458,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-operation"
-version = "1.0.5"
+version = "1.0.6"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus",
@@ -469,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-translator"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "datom-codec",
  "meta-signal-orchestrate",
@@ -488,7 +488,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-wire"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "datom-codec",
  "ethos-zero",

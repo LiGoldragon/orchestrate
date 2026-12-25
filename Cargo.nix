@@ -1428,7 +1428,7 @@ rec {
       };
       "orchestrate-matrix" = rec {
         crateName = "orchestrate-matrix";
-        version = "1.1.4";
+        version = "1.1.5";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/matrix; };
         libName = "orchestrate_matrix";
@@ -1462,7 +1462,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "1.1.0";
+        version = "1.2.0";
         edition = "2021";
         crateBin = [
           {
@@ -1529,7 +1529,7 @@ rec {
       };
       "orchestrate-operation" = rec {
         crateName = "orchestrate-operation";
-        version = "1.0.5";
+        version = "1.0.6";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/operation; };
         libName = "orchestrate_operation";
@@ -1562,7 +1562,7 @@ rec {
       };
       "orchestrate-translator" = rec {
         crateName = "orchestrate-translator";
-        version = "1.1.0";
+        version = "1.2.0";
         edition = "2021";
         crateBin = [
           {
@@ -1663,7 +1663,7 @@ rec {
       };
       "orchestrate-wire" = rec {
         crateName = "orchestrate-wire";
-        version = "1.1.0";
+        version = "1.2.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "orchestrate_wire";

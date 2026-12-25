@@ -1,6 +1,6 @@
 # Upgrades
 
-## Orchestrate 1.1.0: the new Ethos
+## Orchestrate 1.2.0: the new Ethos
 
 Repin the ordinary contract 8.0.0 and meta contract 9.0.0 with Signal
 20.0.0, Datom Codec 0.43.0, Protos 0.38.0, Nexus 0.21.0 and the
