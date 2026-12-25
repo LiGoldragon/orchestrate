@@ -1,5 +1,16 @@
 # Upgrades
 
+## orchestrate-nexus 1.0.4 and orchestrate-translator 1.0.6: the new Ethos
+
+Repin the ordinary contract 8.0.0 and meta contract 9.0.0 with Signal
+20.0.0, Datom Codec 0.43.0, Protos 0.38.0, Nexus 0.21.0 and the
+Translator 0.16.0 train. The call envelopes implement `Greeting` with their
+existing source digests. The written contract, archived layout and Matrix
+format stay; no lock or setting is migrated.
+
+Update the pair, daemon and CLIs together on boot. Write each configured
+place string bare when it does not need guillemets.
+
 ## orchestrate-nexus 1.0.3 and orchestrate-translator 1.0.5: restart in the same place
 
 After a pair exits on TERM or KILL, its socket files can outlive the

@@ -220,5 +220,7 @@ impl EmissionAnswering for OrchestrateTranslator {
     type Emission = ();
     type Outcome = ();
 
-    fn emitted(&self, _emission: ()) {}
+    fn emitted(&self, _emission: ()) -> Result<(), nexus::Unobserved> {
+        Ok(())
+    }
 }
