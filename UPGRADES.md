@@ -7,9 +7,11 @@ Query }`: nothing read the Caller. Both socket greetings move, so the pair
 launcher, the daemon and the commands change together, as one package. The
 store, the two Signal contracts and every text are those of 1.3.0.
 
-The daemon does not check its bootstrap again: its launcher has, before it
-starts it. A store without its record of locks is an error, where it was
-answered as no locks held.
+The daemon does not check its bootstrap again. Its launcher checks the name
+and what is admitted, and gives its own user; that the place's paths are
+absolute and normal is checked by nobody now: write them so. A record of
+locks that goes from the store while Orchestrate runs is an error, where it
+was answered as no locks held.
 
 ## Orchestrate 1.3.0: the text budget is no setting
 
