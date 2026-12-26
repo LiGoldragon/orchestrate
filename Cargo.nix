@@ -1428,7 +1428,7 @@ rec {
       };
       "orchestrate-matrix" = rec {
         crateName = "orchestrate-matrix";
-        version = "1.3.0";
+        version = "1.4.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/matrix; };
         libName = "orchestrate_matrix";
@@ -1453,7 +1453,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "1.3.0";
+        version = "1.4.0";
         edition = "2021";
         crateBin = [
           {
@@ -1479,11 +1479,6 @@ rec {
             name = "nexus-serving";
             packageId = "nexus-serving";
             usesDefaultFeatures = false;
-          }
-          {
-            name = "nix";
-            packageId = "nix";
-            features = [ "fs" "socket" "user" ];
           }
           {
             name = "orchestrate-operation";
@@ -1520,7 +1515,7 @@ rec {
       };
       "orchestrate-operation" = rec {
         crateName = "orchestrate-operation";
-        version = "1.3.0";
+        version = "1.4.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/operation; };
         libName = "orchestrate_operation";
@@ -1539,7 +1534,7 @@ rec {
       };
       "orchestrate-translator" = rec {
         crateName = "orchestrate-translator";
-        version = "1.3.0";
+        version = "1.4.0";
         edition = "2021";
         crateBin = [
           {
@@ -1611,7 +1606,7 @@ rec {
       };
       "orchestrate-wire" = rec {
         crateName = "orchestrate-wire";
-        version = "1.3.0";
+        version = "1.4.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "orchestrate_wire";
@@ -1647,13 +1642,6 @@ rec {
             packageId = "signal-orchestrate";
             rename = "orchestrate";
           }
-          {
-            name = "translator";
-            packageId = "translator";
-            rename = "shared-translator";
-            usesDefaultFeatures = false;
-            features = [ "unix" ];
-          }
         ];
         buildDependencies = [
           {
@@ -1662,7 +1650,7 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "orchestrate/datom" "meta/datom" "shared-translator/datom" "nexus-exchange/datom" ];
+          "datom" = [ "dep:datom-codec" "orchestrate/datom" "meta/datom" "nexus-exchange/datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
       };

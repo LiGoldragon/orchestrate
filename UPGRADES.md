@@ -1,5 +1,16 @@
 # Upgrades
 
+## Orchestrate 1.4.0: no Caller in a call
+
+`Call.Query` on both sockets of the Nexus, where it was `Call.{ Caller
+Query }`: nothing read the Caller. Both socket greetings move, so the pair
+launcher, the daemon and the commands change together, as one package. The
+store, the two Signal contracts and every text are those of 1.3.0.
+
+The daemon does not check its bootstrap again: its launcher has, before it
+starts it. A store without its record of locks is an error, where it was
+answered as no locks held.
+
 ## Orchestrate 1.3.0: the text budget is no setting
 
 On the meta contract 10.0.0, which leaves `Read`, answered `Unset`. A

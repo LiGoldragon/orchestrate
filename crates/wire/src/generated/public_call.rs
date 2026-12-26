@@ -13,18 +13,8 @@ extern crate alloc;
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Call_Data {
-    pub caller: shared_translator::Caller,
-    pub query: orchestrate::Input,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
 pub enum Input {
-    Call(Call_Data),
+    Call(orchestrate::Input),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -41,7 +31,7 @@ pub enum Output {
 pub trait Answering {
     fn call(
         &self,
-        call: &Call_Data,
+        query: &orchestrate::Input,
     ) -> core::result::Result<orchestrate::Output, Output>;
 }
 #[rustfmt::skip]
@@ -62,8 +52,8 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(3952612180036064509i64),
-    &[::shared_translator::DIGEST, ::orchestrate::DIGEST],
+    ::signal::ContractDigest(2211238311597620299i64),
+    &[::orchestrate::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {

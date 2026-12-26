@@ -21,11 +21,8 @@ impl PublicTranslating for OrchestrateTranslator {
     type PublicCall = public_call::Input;
     type PublicResponse = public_call::Output;
 
-    fn public_call(caller: Caller, input: orchestrate::Input) -> public_call::Input {
-        public_call::Input::Call(public_call::Call_Data {
-            caller,
-            query: input,
-        })
+    fn public_call(_caller: Caller, input: orchestrate::Input) -> public_call::Input {
+        public_call::Input::Call(input)
     }
 
     fn public_answered(response: public_call::Output) -> Result<orchestrate::Output, NexusFailure> {
@@ -42,11 +39,8 @@ impl MetaTranslating for OrchestrateTranslator {
     type MetaCall = meta_call::Input;
     type MetaResponse = meta_call::Output;
 
-    fn meta_call(caller: Caller, input: meta::Input) -> meta_call::Input {
-        meta_call::Input::Call(meta_call::Call_Data {
-            caller,
-            query: input,
-        })
+    fn meta_call(_caller: Caller, input: meta::Input) -> meta_call::Input {
+        meta_call::Input::Call(input)
     }
 
     fn meta_answered(response: meta_call::Output) -> Result<meta::Output, NexusFailure> {

@@ -1,7 +1,6 @@
 Signal
-[ :shared_translator:[ Caller ]                        ; imports
-  :orchestrate:Query.Input ]
-[ Call.{ Caller Query } ]                              ; inputs: an ordinary query with the Caller it came from
+[ :orchestrate:Query.Input ]                           ; imports
+[ Call.Query ]                                         ; inputs: an ordinary query
 [ Answered.:orchestrate:Output                         ; outputs
   Failed.String ]
 []                                                     ; types

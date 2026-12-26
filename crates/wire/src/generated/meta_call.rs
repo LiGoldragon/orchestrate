@@ -13,18 +13,8 @@ extern crate alloc;
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Call_Data {
-    pub caller: shared_translator::Caller,
-    pub query: meta::Input,
-}
-#[rustfmt::skip]
-#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "datom",
-    derive(datom_codec::Datomizable, datom_codec::Compositional)
-)]
 pub enum Input {
-    Call(Call_Data),
+    Call(meta::Input),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -39,7 +29,7 @@ pub enum Output {
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
-    fn call(&self, call: &Call_Data) -> core::result::Result<meta::Output, Output>;
+    fn call(&self, query: &meta::Input) -> core::result::Result<meta::Output, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -59,8 +49,8 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(3921297680943691355i64),
-    &[::shared_translator::DIGEST, ::meta::DIGEST],
+    ::signal::ContractDigest(-2338421270219472403i64),
+    &[::meta::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {

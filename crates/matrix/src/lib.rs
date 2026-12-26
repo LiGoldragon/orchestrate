@@ -57,15 +57,20 @@ impl Remembering for Matrix {
         let locks = engine.register_table(descriptor)?;
         let matrix = Matrix { engine, locks };
         if matrix.kept()?.is_none() {
-            matrix
-                .engine
-                .assert(Assertion::new(matrix.locks, Matrix::empty()))?;
+            let none = Locks {
+                lock_vector: Vec::new(),
+                lock_id: LockId(0),
+            };
+            matrix.engine.assert(Assertion::new(matrix.locks, none))?;
         }
         Ok(matrix)
     }
 
     fn recall(&self) -> Result<Locks, Error> {
-        Ok(self.kept()?.unwrap_or_else(Matrix::empty))
+        self.kept()?.ok_or_else(|| Error::RecordNotFound {
+            table: LOCKS_TABLE.as_str().into(),
+            key: LOCKS_KEY.into(),
+        })
     }
 
     fn remember(&self, locks: Locks) -> Result<(), Error> {
@@ -80,12 +85,5 @@ impl Matrix {
             .engine
             .match_records(QueryPlan::key(self.locks, RecordKey::new(LOCKS_KEY)))?;
         Ok(snapshot.records().first().cloned())
-    }
-
-    fn empty() -> Locks {
-        Locks {
-            lock_vector: Vec::new(),
-            lock_id: LockId(0),
-        }
     }
 }

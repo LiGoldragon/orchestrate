@@ -63,7 +63,7 @@ impl TransportBounded for Transport {
 }
 
 /// The public socket's bodies: every exchange is a Call, operated on
-/// `Orchestrate`. The Caller it carries is not read.
+/// `Orchestrate`.
 #[derive(Clone)]
 pub struct Dispatcher {
     orchestrate: Arc<Orchestrate>,
@@ -94,8 +94,8 @@ impl PublicServing for Dispatcher {
         _caller: &translator::Caller,
         query: public_call::Input,
     ) -> Option<((), orchestrate::Input)> {
-        let public_call::Input::Call(call) = query;
-        Some(((), call.query))
+        let public_call::Input::Call(input) = query;
+        Some(((), input))
     }
 
     /// An answer, or the Matrix's refusal to write, which changed nothing.
