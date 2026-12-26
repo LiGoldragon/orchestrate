@@ -1,10 +1,7 @@
 //! Orchestrate's translator: the bodies it writes for the serving every
-//! translator shares (`translator-serving`), the first value its deployment
-//! seeds, and its CLIs on the client end (`translator-client`). It keeps no
-//! setting of its own: the Nexus holds the text budget.
+//! translator shares (`translator-serving`). It keeps nothing; the limits it
+//! reads text within are its launcher's.
 
-mod invocation;
-pub mod server;
+mod server;
 
-pub use invocation::run_invocation;
-pub use server::{Deploying, Deployment, OrchestrateTranslator, Readiness};
+pub use server::OrchestrateTranslator;

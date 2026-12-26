@@ -1,28 +1,22 @@
 [package]
 name = "orchestrate-translator"
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
-description = "Orchestrate's translator: its text lanes, its deployment's first seed and its CLIs"
+description = "Orchestrate's translator: its text lanes and its CLIs"
 
 [lib]
 path = "src/lib.rs"
 
 [dependencies]
-orchestrate-wire = { path = "../wire", version = "1.2.0", features = ["datom"] }
+orchestrate-wire = { path = "../wire", version = "1.3.0", features = ["datom"] }
 orchestrate = { workspace = true, features = ["datom"] }
 meta = { workspace = true, features = ["datom"] }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b" }
-protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a" }
-signal = { workspace = true }
 nexus = { workspace = true }
 shared-translator = { workspace = true, features = ["text"] }
-nexus-exchange = { workspace = true, features = ["datom"] }
-nexus-querying = { workspace = true }
 translator-client = { workspace = true, features = ["datom"] }
 translator-serving = { workspace = true, features = ["text"] }
-nix = { version = "0.30", features = ["fs", "poll", "process", "signal", "socket", "user"] }
 
 [lints.rust]
 unsafe_code = "forbid"

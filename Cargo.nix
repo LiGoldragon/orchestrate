@@ -1019,13 +1019,13 @@ rec {
       };
       "meta-signal-orchestrate" = rec {
         crateName = "meta-signal-orchestrate";
-        version = "9.0.0";
+        version = "10.0.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/meta-signal-orchestrate";
-          rev = "cfd6f9c5787f2b611e16181fb336b1ed29008130";
-          sha256 = "1y7lf7ynnyf350w8wgxc1p6zqdhjclkhbmpb51i1ja1111f69dky";
+          rev = "47d1b02483dd680d44b15b4bdf2beb7b579c0e30";
+          sha256 = "1z0x47jvmqkx116wjxk7h1gbxxkjpacwm911a3fnkk3bjnpypj5k";
         };
         libName = "meta_signal_orchestrate";
         dependencies = [
@@ -1428,7 +1428,7 @@ rec {
       };
       "orchestrate-matrix" = rec {
         crateName = "orchestrate-matrix";
-        version = "1.1.5";
+        version = "1.3.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/matrix; };
         libName = "orchestrate_matrix";
@@ -1436,15 +1436,6 @@ rec {
           {
             name = "matrix-engine";
             packageId = "matrix-engine";
-          }
-          {
-            name = "meta-signal-orchestrate";
-            packageId = "meta-signal-orchestrate";
-            rename = "meta";
-          }
-          {
-            name = "nexus";
-            packageId = "nexus";
           }
           {
             name = "rkyv";
@@ -1462,7 +1453,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "1.2.0";
+        version = "1.3.0";
         edition = "2021";
         crateBin = [
           {
@@ -1529,28 +1520,14 @@ rec {
       };
       "orchestrate-operation" = rec {
         crateName = "orchestrate-operation";
-        version = "1.0.6";
+        version = "1.3.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/operation; };
         libName = "orchestrate_operation";
         dependencies = [
           {
-            name = "meta-signal-orchestrate";
-            packageId = "meta-signal-orchestrate";
-            rename = "meta";
-          }
-          {
-            name = "nexus";
-            packageId = "nexus";
-          }
-          {
             name = "orchestrate-matrix";
             packageId = "orchestrate-matrix";
-          }
-          {
-            name = "signal";
-            packageId = "signal";
-            usesDefaultFeatures = false;
           }
           {
             name = "signal-orchestrate";
@@ -1562,7 +1539,7 @@ rec {
       };
       "orchestrate-translator" = rec {
         crateName = "orchestrate-translator";
-        version = "1.2.0";
+        version = "1.3.0";
         edition = "2021";
         crateBin = [
           {
@@ -1590,10 +1567,6 @@ rec {
         libName = "orchestrate_translator";
         dependencies = [
           {
-            name = "datom-codec";
-            packageId = "datom-codec";
-          }
-          {
             name = "meta-signal-orchestrate";
             packageId = "meta-signal-orchestrate";
             rename = "meta";
@@ -1604,34 +1577,9 @@ rec {
             packageId = "nexus";
           }
           {
-            name = "nexus-exchange";
-            packageId = "nexus-exchange";
-            usesDefaultFeatures = false;
-            features = [ "datom" ];
-          }
-          {
-            name = "nexus-querying";
-            packageId = "nexus-querying";
-            usesDefaultFeatures = false;
-          }
-          {
-            name = "nix";
-            packageId = "nix";
-            features = [ "fs" "poll" "process" "signal" "socket" "user" ];
-          }
-          {
             name = "orchestrate-wire";
             packageId = "orchestrate-wire";
             features = [ "datom" ];
-          }
-          {
-            name = "protos";
-            packageId = "protos";
-          }
-          {
-            name = "signal";
-            packageId = "signal";
-            usesDefaultFeatures = false;
           }
           {
             name = "signal-orchestrate";
@@ -1663,7 +1611,7 @@ rec {
       };
       "orchestrate-wire" = rec {
         crateName = "orchestrate-wire";
-        version = "1.2.0";
+        version = "1.3.0";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "orchestrate_wire";
@@ -1682,11 +1630,6 @@ rec {
             name = "nexus-exchange";
             packageId = "nexus-exchange";
             usesDefaultFeatures = false;
-          }
-          {
-            name = "protos";
-            packageId = "protos";
-            optional = true;
           }
           {
             name = "rkyv";
@@ -1719,7 +1662,7 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "orchestrate/datom" "meta/datom" "shared-translator/datom" "nexus-exchange/datom" ];
+          "datom" = [ "dep:datom-codec" "orchestrate/datom" "meta/datom" "shared-translator/datom" "nexus-exchange/datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
       };

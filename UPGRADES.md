@@ -1,5 +1,28 @@
 # Upgrades
 
+## Orchestrate 1.3.0: the text budget is no setting
+
+On the meta contract 10.0.0, which leaves `Read`, answered `Unset`. A
+`Configure` or `Seed` is answered `Unreadable`: the text budget was kept and
+bounded nothing. The limits a text is read within are the two the launcher
+is given, as before, and a change of them is a restart.
+
+The deployment gives the pair launcher `orchestrate-translator` itself. The
+seed, the file it was read from and the wrapper that passed it on go; an
+argument to `orchestrate-translator` is not read. The public socket is bound
+at the start, and the translator no longer waits for the Nexus: a call made
+in the first moments of a start is answered `Unserved`.
+
+The store is opened as it is, locks held and all, and the setting's table is
+left in the file unread: 1.2.0 opens the same file again.
+
+A direct caller is answered whatever Caller it declares, which Orchestrate
+never read; one that was not its own was cut off without an answer.
+
+The command prints an answer as the translator wrote it, over several lines,
+where it was read again and laid out on one. A form retired before 1.0.0, as
+`Observe.Locks`, is answered `Unreadable` like any other.
+
 ## Orchestrate 1.2.0: the new Ethos
 
 Repin the ordinary contract 8.0.0 and meta contract 9.0.0 with Signal

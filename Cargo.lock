@@ -317,8 +317,8 @@ dependencies = [
 
 [[package]]
 name = "meta-signal-orchestrate"
-version = "9.0.0"
-source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=cfd6f9c5787f2b611e16181fb336b1ed29008130#cfd6f9c5787f2b611e16181fb336b1ed29008130"
+version = "10.0.0"
+source = "git+https://github.com/LiGoldragon/meta-signal-orchestrate?rev=47d1b02483dd680d44b15b4bdf2beb7b579c0e30#47d1b02483dd680d44b15b4bdf2beb7b579c0e30"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -431,18 +431,16 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "orchestrate-matrix"
-version = "1.1.5"
+version = "1.3.0"
 dependencies = [
  "matrix-engine",
- "meta-signal-orchestrate",
- "nexus",
  "rkyv",
  "signal-orchestrate",
 ]
 
 [[package]]
 name = "orchestrate-nexus"
-version = "1.2.0"
+version = "1.3.0"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus-exchange",
@@ -458,28 +456,19 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-operation"
-version = "1.0.6"
+version = "1.3.0"
 dependencies = [
- "meta-signal-orchestrate",
- "nexus",
  "orchestrate-matrix",
- "signal",
  "signal-orchestrate",
 ]
 
 [[package]]
 name = "orchestrate-translator"
-version = "1.2.0"
+version = "1.3.0"
 dependencies = [
- "datom-codec",
  "meta-signal-orchestrate",
  "nexus",
- "nexus-exchange",
- "nexus-querying",
- "nix",
  "orchestrate-wire",
- "protos",
- "signal",
  "signal-orchestrate",
  "translator",
  "translator-client",
@@ -488,13 +477,12 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-wire"
-version = "1.2.0"
+version = "1.3.0"
 dependencies = [
  "datom-codec",
  "ethos-zero",
  "meta-signal-orchestrate",
  "nexus-exchange",
- "protos",
  "rkyv",
  "signal",
  "signal-orchestrate",

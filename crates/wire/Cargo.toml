@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-wire"
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -10,7 +10,6 @@ description = "Orchestrate's wire: its two call contracts and its name"
 default = []
 datom = [
   "dep:datom-codec",
-  "dep:protos",
   "orchestrate/datom",
   "meta/datom",
   "shared-translator/datom",
@@ -19,7 +18,6 @@ datom = [
 
 [dependencies]
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
-protos = { git = "https://github.com/LiGoldragon/protos", rev = "ad0264ba8929758e43fd0be1cf2d79a893326d4a", optional = true }
 rkyv = { workspace = true }
 signal = { workspace = true }
 orchestrate = { workspace = true }

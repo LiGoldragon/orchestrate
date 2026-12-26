@@ -8,8 +8,6 @@
 //! greeting with its generated composed digest. The kinds declared in
 //! `ethos/` are generated into `src/generated/` by ethos-zero.
 
-#[cfg(feature = "datom")]
-pub mod reply;
 #[rustfmt::skip]
 #[path = "generated/meta_call.rs"]
 pub mod meta_call;

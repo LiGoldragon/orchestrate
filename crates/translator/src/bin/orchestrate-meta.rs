@@ -1,6 +1,6 @@
-use orchestrate_translator::run_invocation;
-use translator_client::{TextInvocation, TextLane};
+use orchestrate_wire::OrchestrateNexus;
+use translator_client::{TextCommand, TextInvocation, TextLane};
 
 fn main() -> std::process::ExitCode {
-    run_invocation::<TextInvocation>(TextLane::MetaText, std::env::args().skip(1))
+    TextInvocation::run::<OrchestrateNexus>(TextLane::MetaText, std::env::args().skip(1))
 }

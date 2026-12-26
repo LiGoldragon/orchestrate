@@ -8,15 +8,14 @@ use std::sync::Mutex;
 use orchestrate::{
     Answerable, Answering, FlowId, Give_Data, Input, Lock, LockId, LockRequest, Output,
 };
-use orchestrate_matrix::{Error, Kept, Locks, Matrix, Remembering};
+use orchestrate_matrix::{Error, Locks, Matrix, Remembering};
 
-mod configuration;
 mod path;
 
 pub use path::Placed;
 
-/// The organism: its receptor takes one signal at a time, ordinary or meta,
-/// and its body alone changes its Matrix.
+/// The organism: its receptor takes one signal at a time, and its body alone
+/// changes its Matrix.
 pub struct Orchestrate {
     matrix: Mutex<Matrix>,
 }
@@ -36,70 +35,37 @@ impl Opening for Orchestrate {
 
 /// What Orchestrate does with a signal: the output it answers, or the Matrix's
 /// refusal to remember the change, which leaves nothing changed.
-pub trait Operating<Signal> {
-    type Answer;
-    fn operate(&self, input: &Signal) -> Result<Self::Answer, Error>;
+pub trait Operating {
+    fn operate(&self, input: &Input) -> Result<Output, Error>;
 }
 
-impl Operating<Input> for Orchestrate {
-    type Answer = Output;
-
-    fn operate(&self, input: &Input) -> Result<Output, Error> {
-        let matrix = self.receptor();
-        let turn = Turn::recalled(&matrix)?;
-        let output = input.answer(&turn);
-        turn.remembered(&matrix)?;
-        Ok(output)
-    }
-}
-
-impl Operating<meta::Input> for Orchestrate {
-    type Answer = meta::Output;
-
-    fn operate(&self, input: &meta::Input) -> Result<meta::Output, Error> {
-        let matrix = self.receptor();
-        let turn = Turn::recalled(&matrix)?;
-        let output = meta::Answerable::answer(input, &turn);
-        turn.remembered(&matrix)?;
-        Ok(output)
-    }
-}
-
-impl Orchestrate {
+impl Operating for Orchestrate {
     /// One signal at a time: a signal waits here while another is answered.
-    fn receptor(&self) -> std::sync::MutexGuard<'_, Matrix> {
-        self.matrix
+    /// The locks are written back only when the signal changed them.
+    fn operate(&self, input: &Input) -> Result<Output, Error> {
+        let matrix = self
+            .matrix
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner())
-    }
-}
-
-/// One signal's turn: the record as it stands while the signal is answered.
-pub struct Turn<Record> {
-    before: Record,
-    record: RefCell<Record>,
-}
-
-impl<Record: Kept + Clone + PartialEq> Turn<Record> {
-    fn recalled(matrix: &Matrix) -> Result<Self, Error> {
-        let before: Record = matrix.recall()?;
-        Ok(Turn {
-            record: RefCell::new(before.clone()),
-            before,
-        })
-    }
-
-    /// The record is written back only when the signal changed it.
-    fn remembered(self, matrix: &Matrix) -> Result<(), Error> {
-        let after = self.record.into_inner();
-        if after != self.before {
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let before = matrix.recall()?;
+        let turn = Turn {
+            locks: RefCell::new(before.clone()),
+        };
+        let output = input.answer(&turn);
+        let after = turn.locks.into_inner();
+        if after != before {
             matrix.remember(after)?;
         }
-        Ok(())
+        Ok(output)
     }
 }
 
-impl Answering for Turn<Locks> {
+/// One signal's turn: the locks as they stand while the signal is answered.
+struct Turn {
+    locks: RefCell<Locks>,
+}
+
+impl Answering for Turn {
     fn lock(&self, request: &LockRequest) -> Result<Lock, Output> {
         if let Some(faulty) = request
             .lock_path_vector
@@ -108,7 +74,7 @@ impl Answering for Turn<Locks> {
         {
             return Err(Output::Faulty(faulty.clone()));
         }
-        let mut locks = self.record.borrow_mut();
+        let mut locks = self.locks.borrow_mut();
         if let Some(held) = locks.lock_vector.iter().find(|held| {
             held.lock_path_vector.iter().any(|held_path| {
                 request
@@ -133,7 +99,7 @@ impl Answering for Turn<Locks> {
     }
 
     fn give(&self, give: &Give_Data) -> Result<Lock, Output> {
-        let mut locks = self.record.borrow_mut();
+        let mut locks = self.locks.borrow_mut();
         let held = locks
             .lock_vector
             .iter_mut()
@@ -144,7 +110,7 @@ impl Answering for Turn<Locks> {
     }
 
     fn release(&self, lock_id: &LockId) -> Result<Lock, Output> {
-        let mut locks = self.record.borrow_mut();
+        let mut locks = self.locks.borrow_mut();
         let position = locks
             .lock_vector
             .iter()
@@ -154,7 +120,7 @@ impl Answering for Turn<Locks> {
     }
 
     fn release_all(&self, flow_id: &FlowId) -> Result<Vec<Lock>, Output> {
-        let mut locks = self.record.borrow_mut();
+        let mut locks = self.locks.borrow_mut();
         let (released, kept) = std::mem::take(&mut locks.lock_vector)
             .into_iter()
             .partition(|held| held.flow_id == *flow_id);
@@ -163,6 +129,6 @@ impl Answering for Turn<Locks> {
     }
 
     fn observe(&self) -> Result<Vec<Lock>, Output> {
-        Ok(self.record.borrow().lock_vector.clone())
+        Ok(self.locks.borrow().lock_vector.clone())
     }
 }
