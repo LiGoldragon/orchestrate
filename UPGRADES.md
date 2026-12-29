@@ -1,5 +1,27 @@
 # Upgrades
 
+## Orchestrate 1.4.1: ordinary contract pin and the Home cut
+
+All five Orchestrate crates take 1.4.1 to distinguish this build from the
+published 1.4.0 night build. The ordinary contract is signal-orchestrate
+8.0.1; its Logos move did not change the contract. Meta remains at
+meta-signal-orchestrate 10.0.0. No socket contract changes from 1.4.0.
+When coming from 1.2.0, update the pair launcher, daemon, translator and
+commands together. Direct clients also need the new call contract on both
+lanes.
+
+Use the separate Home/CriomOS change prepared on `night/five-95ae5f`, with
+both pins set to the accepted Orchestrate revision. It drops the seed
+wrapper and its pre-start check and passes the translator directly to the
+launcher. The launcher still sets the text limits. Keep the existing Matrix:
+the locks remain, and the old budget table is left unread.
+
+Meta `Read` now answers `Unset`; `Seed` and `Configure` are unreadable. A
+request during restart can get `Unserved` and be asked again. Longer ordinary
+replies now span several lines: scripts should read them as Datoms rather
+than compare a single line. Retired forms now receive `Unreadable` rather
+than the previous local `RetiredRequest` diagnostic.
+
 ## Orchestrate 1.4.0: no Caller in a call
 
 `Call.Query` on both sockets of the Nexus, where it was `Call.{ Caller

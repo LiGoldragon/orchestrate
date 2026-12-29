@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-operation"
-version = "1.4.0"
+version = "1.4.1"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -8,4 +8,4 @@ description = "What Orchestrate does: one signal at a time, its Matrix changed b
 
 [dependencies]
 orchestrate = { workspace = true }
-orchestrate-matrix = { path = "../matrix", version = "1.4.0" }
+orchestrate-matrix = { path = "../matrix", version = "1.4.1" }

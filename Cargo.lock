@@ -279,6 +279,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "logos-zero"
+version = "55.0.0"
+source = "git+https://github.com/LiGoldragon/logos-zero?rev=750804a0b434367d558c5fd5ab0a198effc6ccd2#750804a0b434367d558c5fd5ab0a198effc6ccd2"
+dependencies = [
+ "datom-codec",
+ "fnv",
+ "prettyplease",
+ "proc-macro2",
+ "protos",
+ "quote",
+ "rkyv",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "matrix"
 version = "0.2.0"
 source = "git+https://github.com/LiGoldragon/matrix.git?rev=403422674d4dfe6e1f5a20a5b1f327dd3ea53535#403422674d4dfe6e1f5a20a5b1f327dd3ea53535"
@@ -431,7 +446,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "orchestrate-matrix"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "matrix-engine",
  "rkyv",
@@ -440,7 +455,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-nexus"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus-exchange",
@@ -455,7 +470,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-operation"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "orchestrate-matrix",
  "signal-orchestrate",
@@ -463,7 +478,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-translator"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "meta-signal-orchestrate",
  "nexus",
@@ -476,7 +491,7 @@ dependencies = [
 
 [[package]]
 name = "orchestrate-wire"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -664,11 +679,11 @@ dependencies = [
 
 [[package]]
 name = "signal-orchestrate"
-version = "8.0.0"
-source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=2df81a896c27265825ede9e4abf7376fc0c09554#2df81a896c27265825ede9e4abf7376fc0c09554"
+version = "8.0.1"
+source = "git+https://github.com/LiGoldragon/signal-orchestrate?rev=b548e8b15ad35684af9f019f16d7c1a23d6fd1a3#b548e8b15ad35684af9f019f16d7c1a23d6fd1a3"
 dependencies = [
  "datom-codec",
- "ethos-zero",
+ "logos-zero",
  "protos",
  "rkyv",
  "signal",
