@@ -8,8 +8,12 @@
     base.lib.workspaceOutputs {
       cargoNix = ./Cargo.nix;
       extraChecks =
-        { pkgs, toolchain, ... }:
+        { pkgs, tests, toolchain, ... }:
         {
+          # build.rs compares both authored call projections with the committed Rust.
+          # Reuse the same derivation as the wire member check.
+          wire-generated = tests.orchestrate-wire;
+
           # Every member is rustfmt-clean, as `cargo fmt --all --check` reads it
           # in development; each generated module is kept out by its
           # `#[rustfmt::skip]`.

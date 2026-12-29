@@ -1,6 +1,6 @@
 [package]
 name = "orchestrate-wire"
-version = "1.4.1"
+version = "1.4.2"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
@@ -27,4 +27,4 @@ nexus-exchange = { workspace = true }
 unsafe_code = "forbid"
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "75fa8a10689914efbead641e12c85e787e719a79" }
+logos-zero = { git = "https://github.com/LiGoldragon/logos-zero", rev = "750804a0b434367d558c5fd5ab0a198effc6ccd2" }

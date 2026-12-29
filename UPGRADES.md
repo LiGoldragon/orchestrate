@@ -1,5 +1,15 @@
 # Upgrades
 
+## Orchestrate 1.4.2: Logos
+
+The declarations are now Logos, and Logos Zero 55.0.0 checks the two
+committed wire projections at build time. This release pairs with
+meta-signal-orchestrate 10.0.1. The greetings and lock store are unchanged
+from 1.4.1.
+
+Vision organism 0.1.1 sketches `TextBudget` in its locks example.
+Orchestrate does not hold a `TextBudget`; its launcher sets the text limits.
+
 ## Orchestrate 1.4.1: ordinary contract pin and the Home cut
 
 All five Orchestrate crates take 1.4.1 to distinguish this build from the

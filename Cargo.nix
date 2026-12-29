@@ -1075,13 +1075,13 @@ rec {
       };
       "meta-signal-orchestrate" = rec {
         crateName = "meta-signal-orchestrate";
-        version = "10.0.0";
+        version = "10.0.1";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/meta-signal-orchestrate";
-          rev = "47d1b02483dd680d44b15b4bdf2beb7b579c0e30";
-          sha256 = "1z0x47jvmqkx116wjxk7h1gbxxkjpacwm911a3fnkk3bjnpypj5k";
+          rev = "7b58874dcdb773ea201691b4f5460e0ade919707";
+          sha256 = "1f8cg47mf8gp1nq0ha5bia0mbm0ymjvavgywsq2y8ahv19hsjf27";
         };
         libName = "meta_signal_orchestrate";
         dependencies = [
@@ -1109,8 +1109,8 @@ rec {
         ];
         buildDependencies = [
           {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
+            name = "logos-zero";
+            packageId = "logos-zero";
           }
         ];
         features = {
@@ -1484,7 +1484,7 @@ rec {
       };
       "orchestrate-matrix" = rec {
         crateName = "orchestrate-matrix";
-        version = "1.4.1";
+        version = "1.4.2";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/matrix; };
         libName = "orchestrate_matrix";
@@ -1509,7 +1509,7 @@ rec {
       };
       "orchestrate-nexus" = rec {
         crateName = "orchestrate-nexus";
-        version = "1.4.1";
+        version = "1.4.2";
         edition = "2021";
         crateBin = [
           {
@@ -1571,7 +1571,7 @@ rec {
       };
       "orchestrate-operation" = rec {
         crateName = "orchestrate-operation";
-        version = "1.4.1";
+        version = "1.4.2";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/operation; };
         libName = "orchestrate_operation";
@@ -1590,7 +1590,7 @@ rec {
       };
       "orchestrate-translator" = rec {
         crateName = "orchestrate-translator";
-        version = "1.4.1";
+        version = "1.4.2";
         edition = "2021";
         crateBin = [
           {
@@ -1662,7 +1662,7 @@ rec {
       };
       "orchestrate-wire" = rec {
         crateName = "orchestrate-wire";
-        version = "1.4.1";
+        version = "1.4.2";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./crates/wire; };
         libName = "orchestrate_wire";
@@ -1701,8 +1701,8 @@ rec {
         ];
         buildDependencies = [
           {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
+            name = "logos-zero";
+            packageId = "logos-zero";
           }
         ];
         features = {

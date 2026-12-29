@@ -5,8 +5,8 @@
 //!
 //! The query of every exchange is a Call: `public_call::Input` on the public
 //! socket and `meta_call::Input` on the meta socket, each greeting with its
-//! generated composed digest. The kinds declared in `ethos/` are generated
-//! into `src/generated/` by ethos-zero.
+//! generated composed digest. The kinds declared in `logos/` are generated
+//! into `src/generated/` by logos-zero.
 
 #[rustfmt::skip]
 #[path = "generated/meta_call.rs"]
